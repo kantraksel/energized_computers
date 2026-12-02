@@ -16,6 +16,5 @@ public class EnergizedComputers {
 }
 
 //TODO:
-// override block break for peripherals mod
 // optimize item/block energy updates to clients
 // ACPI: powerOnCurrentRestore(), getPowerOnCurrentRestore(), energy(), maxLevel(), charging()

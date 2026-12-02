@@ -14,14 +14,14 @@ public class Utils {
         return value != null ? value.id() : null;
     }
 
-    public static MutableComponent createEnergyLabel(String labelKey, ClientBattery battery) {
+    public static MutableComponent createEnergyLabel(ClientBattery battery) {
         float level = (float)battery.getEnergyStored() / (float)battery.getMaxEnergyStored();
 
         String valueText = String.format("%s/%s", formatEnergyValue(battery.getEnergyStored()), formatEnergyValue(battery.getMaxEnergyStored()));
-        return createEnergyLabel(labelKey, valueText, level);
+        return createEnergyLabel("stored_energy", valueText, level);
     }
 
-    public static MutableComponent createBatteryLabel(String labelKey, ClientBattery battery, boolean advanced) {
+    public static MutableComponent createBatteryLabel(ClientBattery battery, boolean advanced) {
         float level = (float)battery.getEnergyStored() / (float)battery.getMaxEnergyStored();
 
         String valueText;
@@ -30,7 +30,7 @@ public class Utils {
         } else {
             valueText = String.format("%d %%", (int)(level * 100.0f));
         }
-        return createEnergyLabel(labelKey, valueText, level);
+        return createEnergyLabel("stored_energy_battery", valueText, level);
     }
 
     private static String formatEnergyValue(int value) {
@@ -50,7 +50,7 @@ public class Utils {
     }
 
     private static MutableComponent createEnergyLabel(String labelKey, String valueText, float level) {
-        Integer valueColor = level > ClientConfig.ENERGY_LOW_THRESHOLD.get() ? ClientConfig.LABEL_ENERGY_VALUE_COLOR.get() : ClientConfig.LABEL_ENERGY_VALUE_LOW_COLOR.get();
+        Integer valueColor = level > (ClientConfig.ENERGY_LOW_THRESHOLD.get() / 100.0f) ? ClientConfig.LABEL_ENERGY_VALUE_COLOR.get() : ClientConfig.LABEL_ENERGY_VALUE_LOW_COLOR.get();
         MutableComponent value = Component.literal(valueText).withStyle(Style.EMPTY.withColor(valueColor));
 
         Integer labelColor = ClientConfig.LABEL_ENERGY_PREFIX_COLOR.get();

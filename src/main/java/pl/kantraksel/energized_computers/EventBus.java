@@ -48,8 +48,12 @@ public class EventBus {
                         return null;
                     return EventBus.BATTERY_REGISTRY.get(id);
                 },
+                ModRegistry.Items.COMPUTER_NORMAL.get(),
+                ModRegistry.Items.COMPUTER_ADVANCED.get(),
+                ModRegistry.Items.COMPUTER_COMMAND.get(),
                 ModRegistry.Items.POCKET_COMPUTER_NORMAL.get(),
-                ModRegistry.Items.POCKET_COMPUTER_ADVANCED.get()
+                ModRegistry.Items.TURTLE_NORMAL.get(),
+                ModRegistry.Items.TURTLE_ADVANCED.get()
         );
 
         LOGGER.info("Registered capabilities for CC:Tweaked computers");

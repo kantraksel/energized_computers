@@ -39,7 +39,7 @@ public class CommonItemMethods {
         ClientBattery battery = EventBus.CLIENT_BATTERY_REGISTRY.get(id);
         if (battery == null)
             return;
-        tooltipComponents.add(Utils.createEnergyLabel("stored_energy", battery));
+        tooltipComponents.add(Utils.createEnergyLabel(battery));
     }
 
     public static void appendHoverTextBattery(ItemStack stack, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
@@ -49,6 +49,6 @@ public class CommonItemMethods {
         ClientBattery battery = EventBus.CLIENT_BATTERY_REGISTRY.get(id);
         if (battery == null)
             return;
-        tooltipComponents.add(Utils.createBatteryLabel("stored_energy_battery", battery, tooltipFlag.isAdvanced()));
+        tooltipComponents.add(Utils.createBatteryLabel(battery, tooltipFlag.isAdvanced()));
     }
 }
