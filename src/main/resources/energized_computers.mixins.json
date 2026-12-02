@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "package": "pl.kantraksel.energized_computers.mixins",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ComputerBlockEntityMixin",
+    "ComputerItemMixin",
+    "ComputerMixin",
+    "PocketBrainMixin",
+    "PocketComputerItemMixin",
+    "TurtleBlockEntityMixin",
+    "TurtleItemMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
