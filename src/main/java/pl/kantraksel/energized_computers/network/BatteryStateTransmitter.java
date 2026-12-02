@@ -1,6 +1,5 @@
 package pl.kantraksel.energized_computers.network;
 
-import dan200.computercraft.shared.computer.items.AbstractComputerItem;
 import dan200.computercraft.shared.pocket.items.PocketComputerItem;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
@@ -33,7 +32,7 @@ public class BatteryStateTransmitter {
 
     private void sendItemUpdate(ServerPlayer player, ItemStack stack) {
         Item item = stack.getItem();
-        if (item instanceof PocketComputerItem || item instanceof AbstractComputerItem) {
+        if (item instanceof PocketComputerItem || Utils.isComputerItem(stack)) {
             Integer deviceId = Utils.getDeviceId(stack);
             if (deviceId == null) {
                 return;

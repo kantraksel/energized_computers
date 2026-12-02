@@ -4,12 +4,10 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "ComputerBlockEntityMixin",
-    "ComputerItemMixin",
     "ComputerMixin",
     "PocketBrainMixin",
     "PocketComputerItemMixin",
-    "TurtleBlockEntityMixin",
-    "TurtleItemMixin"
+    "TurtleBlockEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

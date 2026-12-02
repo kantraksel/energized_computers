@@ -89,7 +89,7 @@ config="${mod_id}.mixins.json"
 [[dependencies.${mod_id}]]
 modId="computercraft"
 type="required"
-versionRange="[${cctweaked_version},)"
+versionRange="${cctweaked_version_range}"
 ordering="AFTER"
 side="BOTH"
 

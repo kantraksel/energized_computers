@@ -5,6 +5,7 @@ import dan200.computercraft.shared.util.NonNegativeId;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import pl.kantraksel.energized_computers.batteries.ClientBattery;
 
@@ -12,6 +13,11 @@ public class Utils {
     public static Integer getDeviceId(ItemStack stack) {
         NonNegativeId value = stack.get(ModRegistry.DataComponents.COMPUTER_ID.get());
         return value != null ? value.id() : null;
+    }
+
+    public static boolean isComputerItem(ItemStack stack) {
+        Item item = stack.getItem();
+        return item == ModRegistry.Items.COMPUTER_NORMAL.get() || item == ModRegistry.Items.COMPUTER_ADVANCED.get() || item == ModRegistry.Items.COMPUTER_COMMAND.get();
     }
 
     public static MutableComponent createEnergyLabel(ClientBattery battery) {

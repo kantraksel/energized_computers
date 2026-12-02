@@ -13,6 +13,7 @@ import net.neoforged.neoforge.capabilities.ICapabilityProvider;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -112,5 +113,10 @@ public class EventBus {
     public static void onClientLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
         CLIENT_BATTERY_REGISTRY.onClientStop();
         LOGGER.info("Shutdown mod client systems");
+    }
+
+    @SubscribeEvent
+    public static void onItemTooltip(ItemTooltipEvent event) {
+        CommonItemMethods.appendHoverText(event.getItemStack(), event.getToolTip(), event.getFlags());
     }
 }

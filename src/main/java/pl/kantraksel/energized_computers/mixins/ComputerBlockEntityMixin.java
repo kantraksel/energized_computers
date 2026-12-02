@@ -11,6 +11,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.checkerframework.common.aliasing.qual.Unique;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import pl.kantraksel.energized_computers.EventBus;
 import pl.kantraksel.energized_computers.batteries.Battery;
 import pl.kantraksel.energized_computers.batteries.BatteryType;
@@ -25,18 +28,16 @@ public abstract class ComputerBlockEntityMixin extends AbstractComputerBlockEnti
         super(type, pos, state, family);
     }
 
-    @Override
-    public void loadServer(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadServer(tag, registries);
+    @Inject(method = "loadServer", at = @At("RETURN"))
+    public void loadServer(CompoundTag tag, HolderLookup.Provider registries, CallbackInfo ci) {
         int id = getComputerID();
         if (id < 0)
             return;
         battery = EventBus.BATTERY_REGISTRY.getOrCreate(id, BatteryType.COMPUTER);
     }
 
-    @Override
-    public void loadClient(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadClient(tag, registries);
+    @Inject(method = "loadClient", at = @At("RETURN"))
+    public void loadClient(CompoundTag tag, HolderLookup.Provider registries, CallbackInfo ci) {
         int id = getComputerID();
         if (id < 0)
             return;
