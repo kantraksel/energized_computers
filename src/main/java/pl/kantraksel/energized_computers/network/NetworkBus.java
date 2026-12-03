@@ -1,9 +1,6 @@
 package pl.kantraksel.energized_computers.network;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -12,7 +9,6 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
-import pl.kantraksel.energized_computers.Config;
 import pl.kantraksel.energized_computers.batteries.BatteryRecord;
 
 @EventBusSubscriber
@@ -31,14 +27,6 @@ public class NetworkBus {
 
     public static void sendDeviceEnergy(ServerPlayer player, BatteryRecord record) {
         PacketDistributor.sendToPlayer(player, BatteryUpdatePayload.from(record));
-    }
-
-    public static void sendDeviceEnergy(BlockEntity entity, BatteryRecord record) {
-        if (entity.getLevel() instanceof ServerLevel level) {
-            BlockPos pos = entity.getBlockPos();
-            int range = Config.BLOCK_ENTITY_TRANSMIT_RANGE.get();
-            PacketDistributor.sendToPlayersNear(level, null, pos.getX(), pos.getY(), pos.getZ(), range, BatteryUpdatePayload.from(record));
-        }
     }
 
     @SubscribeEvent

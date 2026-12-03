@@ -29,7 +29,7 @@
   "energized_computers.configuration.turtleChargingPowerLimit": "Turtle's Charging Power Limit",
   "energized_computers.configuration.turtleChargingPowerLimit.tooltip": "Turtle's maximum charging power in Forge Energy per tick (FE/t)",
   "energized_computers.configuration.blockEntityTransmitRange": "Block Update Broadcast Range",
-  "energized_computers.configuration.blockEntityTransmitRange.tooltip": "Range used to determine who receives energy updates on CC:Tweaked blocks",
+  "energized_computers.configuration.blockEntityTransmitRange.tooltip": "Range used to determine who receives energy updates on CC:Tweaked blocks. Default value is equal to block interaction range",
   "energized_computers.configuration.itemBarColor": "Item Bar Color",
   "energized_computers.configuration.itemBarColor.tooltip": "Color of energy bar on items. RGB value as integer",
   "energized_computers.configuration.energyPrefixColor": "Energy Label Color",

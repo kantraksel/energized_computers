@@ -57,7 +57,7 @@ public class Config {
             .defineInRange("turtleChargingPowerLimit", 400, 1, Integer.MAX_VALUE);
 
     public static final ModConfigSpec.IntValue BLOCK_ENTITY_TRANSMIT_RANGE = BUILDER
-            .defineInRange("blockEntityTransmitRange", 10, 1, Integer.MAX_VALUE);
+            .defineInRange("blockEntityTransmitRange", 5, 1, Integer.MAX_VALUE);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 }

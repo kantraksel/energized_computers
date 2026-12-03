@@ -1,10 +1,17 @@
 package pl.kantraksel.energized_computers.network;
 
 import dan200.computercraft.shared.pocket.items.PocketComputerItem;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.phys.Vec3;
+import pl.kantraksel.energized_computers.Config;
+import pl.kantraksel.energized_computers.EnergizedComputers;
 import pl.kantraksel.energized_computers.EventBus;
 import pl.kantraksel.energized_computers.Utils;
 import pl.kantraksel.energized_computers.batteries.Battery;
@@ -41,7 +48,7 @@ public class BatteryStateTransmitter {
             if (battery == null) {
                 return;
             }
-            NetworkBus.sendDeviceEnergy(player, battery.toRecord());
+            sendChangedValue(player, battery.toRecord());
         }
     }
 
@@ -54,9 +61,32 @@ public class BatteryStateTransmitter {
             Battery battery = EventBus.BATTERY_REGISTRY.get(update.id);
             if (battery == null)
                 return;
-            NetworkBus.sendDeviceEnergy(update.entity, battery.toRecord());
+            BatteryRecord batteryRecord = battery.toRecord();
+
+            if (update.entity.getLevel() instanceof ServerLevel level) {
+                BlockPos pos = update.entity.getBlockPos();
+                int range = Config.BLOCK_ENTITY_TRANSMIT_RANGE.get();
+                ResourceKey<Level> dimension = level.dimension();
+                for (ServerPlayer player : level.getServer().getPlayerList().getPlayers()) {
+                    if (player.level().dimension() == dimension) {
+                        Vec3 playerPos = player.position();
+                        if (pos.distToLowCornerSqr(playerPos.x, playerPos.y, playerPos.z) <= range * range) {
+                            sendChangedValue(player, batteryRecord);
+                        }
+                    }
+                }
+            }
         }
         queuedUpdates.clear();
+    }
+
+    private void sendChangedValue(ServerPlayer player, BatteryRecord batteryRecord) {
+        PlayerSyncState state = player.getData(EnergizedComputers.PLAYER_SYNC_STATE);
+        BatteryRecord record = state.records.get(batteryRecord.id());
+        if (record == null || !record.equals(batteryRecord)) {
+            state.records.put(batteryRecord.id(), batteryRecord);
+            NetworkBus.sendDeviceEnergy(player, batteryRecord);
+        }
     }
 
     public void applyUpdate(BatteryRecord record) {
