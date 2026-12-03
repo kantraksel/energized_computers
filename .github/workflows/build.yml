@@ -29,3 +29,8 @@ jobs:
 
       - name: Build with Gradle
         run: ./gradlew build
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: energized_computers-x.x.x.jar
+          path: build/libs/*.jar
