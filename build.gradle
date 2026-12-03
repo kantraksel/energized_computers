@@ -166,6 +166,9 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_license            : mod_license,
             mod_version            : mod_version,
             mod_authors            : mod_authors,
+            mod_home_url           : mod_home_url,
+            mod_update_json_url    : mod_update_json_url,
+            mod_issue_tracker_url  : mod_issue_tracker_url,
             cctweaked_version_range: cctweaked_version_range,
     ]
     inputs.properties replaceProperties
