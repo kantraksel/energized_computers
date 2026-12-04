@@ -34,7 +34,6 @@ repositories {
             includeGroup("cc.tweaked")
         }
     }
-    maven { url 'https://modmaven.dev/' }
 }
 
 base {
@@ -150,7 +149,6 @@ dependencies {
     compileOnly "cc.tweaked:cc-tweaked-$minecraft_version-forge:$cctweaked_version"
 
     runtimeOnly "cc.tweaked:cc-tweaked-$minecraft_version-forge:$cctweaked_version"
-    runtimeOnly "mekanism:Mekanism:$mekanism_version"
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
@@ -160,6 +158,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             minecraft_version      : minecraft_version,
             minecraft_version_range: minecraft_version_range,
             neo_version            : neo_version,
+            neo_version_range      : neo_version_range,
             loader_version_range   : loader_version_range,
             mod_id                 : mod_id,
             mod_name               : mod_name,

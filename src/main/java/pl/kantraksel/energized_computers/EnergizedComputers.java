@@ -7,6 +7,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import pl.kantraksel.energized_computers.network.NetworkBus;
 import pl.kantraksel.energized_computers.network.PlayerSyncState;
 
 import java.util.function.Supplier;
@@ -23,6 +24,10 @@ public class EnergizedComputers {
         modContainer.registerConfig(ModConfig.Type.SERVER, Config.SPEC);
         modContainer.registerConfig(ModConfig.Type.CLIENT, ClientConfig.SPEC);
         ATTACHMENT_TYPES.register(modEventBus);
+        modEventBus.addListener(NetworkBus::registerPayloadHandlers);
+        modEventBus.addListener(EventBus::registerCapabilities);
+        modEventBus.addListener(EventBus::onConfigLoading);
+        modEventBus.addListener(EventBus::onConfigReloading);
     }
 }
 

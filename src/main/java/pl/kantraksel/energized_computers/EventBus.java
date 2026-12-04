@@ -30,7 +30,6 @@ public class EventBus {
     public static final BatteryTypeDetails BATTERY_POCKET_COMPUTER = new BatteryTypeDetails(BatteryType.POCKET_COMPUTER);
     public static final BatteryTypeDetails BATTERY_TURTLE = new BatteryTypeDetails(BatteryType.TURTLE);
 
-    @SubscribeEvent
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         ICapabilityProvider<AbstractComputerBlockEntity, Direction, IEnergyStorage> blockEnergyProvider =
                 (blockEntity, direction) -> EventBus.BATTERY_REGISTRY.get(blockEntity.getComputerID());
@@ -60,12 +59,10 @@ public class EventBus {
         LOGGER.info("Registered capabilities for CC:Tweaked computers");
     }
 
-    @SubscribeEvent
     public static void onConfigLoading(ModConfigEvent.Loading event) {
         setupConfig(event.getConfig());
     }
 
-    @SubscribeEvent
     public static void onConfigReloading(ModConfigEvent.Reloading event) {
         setupConfig(event.getConfig());
     }

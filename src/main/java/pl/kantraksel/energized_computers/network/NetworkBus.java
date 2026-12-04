@@ -15,7 +15,6 @@ import pl.kantraksel.energized_computers.batteries.BatteryRecord;
 public class NetworkBus {
     public static final BatteryStateTransmitter BATTERY_STATE_TRANSMITTER = new BatteryStateTransmitter();
 
-    @SubscribeEvent
     public static void registerPayloadHandlers(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar("1");
         registrar.playToClient(BatteryUpdatePayload.TYPE, BatteryUpdatePayload.CODEC, NetworkBus::handleDeviceEnergyPayload);
