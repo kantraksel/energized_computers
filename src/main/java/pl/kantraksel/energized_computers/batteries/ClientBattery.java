@@ -28,4 +28,8 @@ public class ClientBattery {
     public void setType(BatteryTypeDetails typeDetails) {
         this.typeDetails = typeDetails;
     }
+
+    public boolean isAvailable() {
+        return typeDetails != null && typeDetails.isEnabled();
+    }
 }

@@ -57,6 +57,9 @@ public class BatteryStateTransmitter {
     }
 
     public void onTick() {
+        int range = Config.BLOCK_ENTITY_TRANSMIT_RANGE.get();
+        int rangeSqr = range * range;
+
         for (BlockEntityUpdate update : queuedUpdates) {
             Battery battery = EventBus.BATTERY_REGISTRY.get(update.id);
             if (battery == null)
@@ -65,12 +68,11 @@ public class BatteryStateTransmitter {
 
             if (update.entity.getLevel() instanceof ServerLevel level) {
                 BlockPos pos = update.entity.getBlockPos();
-                int range = Config.BLOCK_ENTITY_TRANSMIT_RANGE.get();
                 ResourceKey<Level> dimension = level.dimension();
                 for (ServerPlayer player : level.getServer().getPlayerList().getPlayers()) {
                     if (player.level().dimension() == dimension) {
                         Vec3 playerPos = player.position();
-                        if (pos.distToLowCornerSqr(playerPos.x, playerPos.y, playerPos.z) <= range * range) {
+                        if (pos.distToLowCornerSqr(playerPos.x, playerPos.y, playerPos.z) <= rangeSqr) {
                             sendChangedValue(player, batteryRecord);
                         }
                     }

@@ -72,17 +72,20 @@ public class EventBus {
             BATTERY_COMPUTER.setValues(
                     Config.COMPUTER_ENERGY_CAPACITY.get(),
                     Config.COMPUTER_CHARGING_POWER_LIMIT.get(),
-                    Config.COMPUTER_POWER.get()
+                    Config.COMPUTER_POWER.get(),
+                    Config.ENABLE_COMPUTER_BATTERY.get()
             );
             BATTERY_POCKET_COMPUTER.setValues(
                     Config.POCKET_COMPUTER_ENERGY_CAPACITY.get(),
                     Config.POCKET_COMPUTER_CHARGING_POWER_LIMIT.get(),
-                    Config.POCKET_COMPUTER_POWER.get()
+                    Config.POCKET_COMPUTER_POWER.get(),
+                    Config.ENABLE_POCKET_COMPUTER_BATTERY.get()
             );
             BATTERY_TURTLE.setValues(
                     Config.TURTLE_ENERGY_CAPACITY.get(),
                     Config.TURTLE_CHARGING_POWER_LIMIT.get(),
-                    Config.TURTLE_POWER.get()
+                    Config.TURTLE_POWER.get(),
+                    Config.ENABLE_TURTLE_BATTERY.get()
             );
             LOGGER.info("Loaded config");
         }

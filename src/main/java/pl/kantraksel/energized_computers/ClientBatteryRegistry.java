@@ -14,7 +14,8 @@ public final class ClientBatteryRegistry {
     }
 
     public @Nullable ClientBattery get(int id) {
-        return registry.get(id);
+        ClientBattery battery = registry.get(id);
+        return battery.isAvailable() ? battery : null;
     }
 
     public ClientBattery getOrCreate(int id, BatteryType type) {

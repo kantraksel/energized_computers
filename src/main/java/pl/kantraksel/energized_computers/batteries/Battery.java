@@ -100,4 +100,8 @@ public final class Battery implements IEnergyStorage {
     public BatteryType getType() {
         return typeDetails.getType();
     }
+
+    public boolean isAvailable() {
+        return typeDetails.isEnabled();
+    }
 }

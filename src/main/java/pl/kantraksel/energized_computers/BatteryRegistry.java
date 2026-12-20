@@ -80,7 +80,8 @@ public final class BatteryRegistry extends SavedData {
     }
 
     public @Nullable Battery get(int id) {
-        return registry.get(id);
+        Battery battery = registry.get(id);
+        return battery.isAvailable() ? battery : null;
     }
 
     public Battery getOrCreate(int id, BatteryType type) {

@@ -20,7 +20,7 @@ public abstract class ComputerMixin {
     @Shadow public abstract boolean isOn();
 
     private boolean hasInsufficientPower() {
-        return battery != null && !battery.hasSufficientPower();
+        return battery != null && battery.isAvailable() && !battery.hasSufficientPower();
     }
 
     @Inject(method = "turnOn", at = @At("HEAD"), cancellable = true)
@@ -40,7 +40,7 @@ public abstract class ComputerMixin {
         if (battery == null) {
             battery = EventBus.BATTERY_REGISTRY.get(id);
         }
-        if (battery != null && isOn() && !battery.drain()) {
+        if (battery != null && battery.isAvailable() && isOn() && !battery.drain()) {
             startRequested = false;
             shutdown();
         }

@@ -16,7 +16,7 @@ public class CommonItemMethods {
         if (id == null || id < 0)
             return false;
         ClientBattery battery = EventBus.CLIENT_BATTERY_REGISTRY.getOrCreate(id, type);
-        return true;
+        return battery.isAvailable();
     }
 
     public static int getBarWidth(@NotNull ItemStack stack) {
