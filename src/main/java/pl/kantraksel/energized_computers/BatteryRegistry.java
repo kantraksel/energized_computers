@@ -30,7 +30,7 @@ public final class BatteryRegistry extends SavedData {
 
             Battery battery;
             try {
-                battery = create(id, BatteryType.fromInt(type));
+                battery = getOrCreate(id, BatteryType.fromInt(type));
             } catch (NotImplementedException e) {
                 LOGGER.warn("Failed to load battery {} of type {} - loading battery as type {}", id, type, BatteryType.COMPUTER);
                 battery = create(id, BatteryType.COMPUTER);

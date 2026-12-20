@@ -13,6 +13,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import pl.kantraksel.energized_computers.BatteryRegistry;
 import pl.kantraksel.energized_computers.EventBus;
 import pl.kantraksel.energized_computers.batteries.BatteryType;
 
@@ -28,5 +29,6 @@ public class PocketBrainMixin {
         if (computerID < 0)
             return;
         EventBus.BATTERY_REGISTRY.getOrCreate(computerID, BatteryType.POCKET_COMPUTER);
+        BatteryRegistry.LOGGER.debug("Created server pocket computer instance {}", computerID);
     }
 }
